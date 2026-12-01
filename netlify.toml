@@ -1,9 +1,68 @@
-# Netlify settings for campoverdeestates.com
+# Netlify settings for CampoverdeEstates.com — no build step needed; the site is pre-built in /dist.
+[build]
+  publish = "dist"
+  functions = "netlify/functions"
+  command = ""
+
+[functions]
+  node_bundler = "esbuild"
+
+# Short, search-friendly URLs from the SEO plan point to the right tool
+[[redirects]]
+  from = "/buying-power"
+  to = "/buyer-tools/#power"
+  status = 301
+[[redirects]]
+  from = "/closing-costs"
+  to = "/buyer-tools/#closing"
+  status = 301
+[[redirects]]
+  from = "/rent-vs-buy"
+  to = "/buyer-tools/#rentbuy"
+  status = 301
+[[redirects]]
+  from = "/first-time-home-buyer"
+  to = "/buyer-tools/#roadmap"
+  status = 301
+[[redirects]]
+  from = "/home-value"
+  to = "/seller-tools/#value"
+  status = 301
+[[redirects]]
+  from = "/net-proceeds"
+  to = "/seller-tools/#net"
+  status = 301
+[[redirects]]
+  from = "/about"
+  to = "/#about"
+  status = 301
+[[redirects]]
+  from = "/neighborhoods"
+  to = "/#areas"
+  status = 301
+[[redirects]]
+  from = "/homes"
+  to = "https://link.flexmls.com/1zf2ojbvqu5m,16"
+  status = 302
+[[redirects]]
+  from = "/es/poder-de-compra"
+  to = "/es/herramientas-para-compradores/#power"
+  status = 301
+[[redirects]]
+  from = "/es/valor-de-su-casa"
+  to = "/es/herramientas-para-vendedores/#value"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
